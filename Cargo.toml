@@ -1,0 +1,28 @@
+[workspace]
+members = ["core", "bins"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["TetrisGod Team"]
+license = "MIT"
+
+[workspace.dependencies]
+rand = "0.8"
+rand_xoshiro = "0.6"
+smallvec = "1.11"
+ahash = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+rayon = "1.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+opt-level = 3
+
+[profile.dev]
+opt-level = 1

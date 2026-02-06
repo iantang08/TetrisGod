@@ -1,0 +1,27 @@
+[package]
+name = "tetris-bins"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Tetris bot executables"
+
+[dependencies]
+tetris-core = { path = "../core" }
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+clap = { version = "4.4", features = ["derive"] }
+
+[[bin]]
+name = "play_match"
+path = "src/play_match.rs"
+
+[[bin]]
+name = "selfplay_worker"
+path = "src/selfplay_worker.rs"
+
+[[bin]]
+name = "benchmark"
+path = "src/benchmark.rs"
